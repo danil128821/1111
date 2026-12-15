@@ -1,0 +1,21 @@
+{
+  "name": "foliobook-android",
+  "version": "0.6.0",
+  "private": true,
+  "description": "FolioBook — personal virtual bookshelf for Android",
+  "scripts": {
+    "bundle": "esbuild www/native-backup-entry.js --bundle --format=iife --outfile=www/native-backup.js",
+    "build": "npm run bundle && npx cap sync android",
+    "android": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/filesystem": "^7.1.4",
+    "@capacitor/share": "^7.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "esbuild": "^0.25.0"
+  }
+}
