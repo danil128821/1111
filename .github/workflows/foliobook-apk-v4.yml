@@ -1,0 +1,93 @@
+name: Build FolioBook APK (reliable SDK install)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "FolioBook_Android/**"
+      - ".github/workflows/foliobook-apk-v4.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDKMANAGER="$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools" -type f -name sdkmanager | sort | tail -n 1)"
+          echo "Using SDK manager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Install npm dependencies
+        working-directory: FolioBook_Android
+        run: npm install --no-audit --no-fund
+
+      - name: Bundle native backup bridge
+        working-directory: FolioBook_Android
+        run: npm run bundle
+
+      - name: Generate Android project
+        working-directory: FolioBook_Android
+        run: npx cap add android
+
+      - name: Add camera permission and app icons
+        working-directory: FolioBook_Android
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          source = manifest.read_text(encoding="utf-8")
+          permission = '    <uses-permission android:name="android.permission.CAMERA" />'
+          if "android.permission.CAMERA" not in source:
+              source = source.replace("</manifest>", permission + "\\n</manifest>")
+          if 'android:icon=' not in source:
+              source = re.sub(r'<application\\b', '<application android:icon="@mipmap/ic_launcher"', source, count=1)
+          manifest.write_text(source, encoding="utf-8")
+          src = Path("assets/android/res")
+          dst = Path("android/app/src/main/res")
+          for folder in src.glob("mipmap-*"):
+              target = dst / folder.name
+              target.mkdir(parents=True, exist_ok=True)
+              for item in folder.iterdir():
+                  if item.is_file():
+                      (target / item.name).write_bytes(item.read_bytes())
+          PY
+
+      - name: Sync Capacitor
+        working-directory: FolioBook_Android
+        run: npx cap sync android
+
+      - name: Build debug APK
+        working-directory: FolioBook_Android/android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: FolioBook-debug-apk
+          path: FolioBook_Android/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
