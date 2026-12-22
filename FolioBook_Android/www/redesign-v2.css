@@ -97,3 +97,39 @@ h2{font:normal 24px/1.18 var(--serif);letter-spacing:-.4px;margin:0;color:var(--
 .reader-modal{font-family:var(--sans)}.reader-head,.reader-foot,.reader-tools{font-family:var(--sans);background:var(--surface)}.reader-head button,.reader-foot button,.reader-tools button{border-radius:5px;font:10px var(--sans)}.reader-modal .reader-body.sepia{background:#f3e8d5;color:#352a20}.reader-modal .reader-body.light{background:#fffdf8;color:#2e2925}.reader-modal .reader-body.dark{background:#191716;color:#eee5d8}
 @media(min-width:650px){.screen{padding-left:30px;padding-right:30px}.fb-library-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.fb-hero{min-height:270px;padding:34px}.fb-art-book{width:86px;height:178px}.fb-art-book-a{height:155px}.fb-art-book-c{height:163px}}
 @media(max-width:420px){.screen{padding:20px 16px 30px}.top{padding-left:17px;padding-right:17px}.fb-greeting{align-items:flex-start}.fb-date{font-size:7px}.fb-hero{min-height:235px;padding:21px 18px}.fb-hero-copy{max-width:65%}.fb-hero-art{right:-8%;width:48%;min-width:155px}.fb-art-book{width:57px;height:140px}.fb-art-book-a{height:126px}.fb-art-book-b{height:155px}.fb-art-book-c{height:132px}.fb-overview-item{padding:0 8px}.fb-overview-item span{font-size:7px;letter-spacing:.7px}.fb-overview-item b{font-size:19px}.fb-library-grid{gap:8px}.fb-library-grid .bookrow{padding:9px}.fb-stats-grid .stat{padding:12px 8px}}
+
+.brand-caption{display:block;font:7px var(--sans);letter-spacing:2px;color:var(--muted);margin-top:2px}
+#reading .fb-panel{margin:14px 0}
+#reading .fb-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+#reading .fb-panel-head h2{font-size:21px}
+.fb-chip{display:inline-flex;align-items:center;padding:6px 9px;border-radius:20px;background:color-mix(in srgb,var(--wine) 10%,var(--surface));color:var(--wine);font:9px var(--sans);white-space:nowrap}
+.fb-setting{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font:11px var(--sans);color:var(--ink)}
+.fb-setting input{width:80px;padding:8px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font:11px var(--sans)}
+.fb-setting select{max-width:180px;padding:9px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font:10px var(--sans)}
+.fb-progress{height:6px;background:var(--line);border-radius:8px;overflow:hidden;margin:10px 0}
+.fb-progress i{height:100%;display:block;background:linear-gradient(90deg,var(--wine),var(--wood));border-radius:8px}
+.fb-reading-item{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;margin-bottom:10px}
+.fb-reading-item .bookrow{border:0;box-shadow:none;padding:2px}
+.fb-reading-item .cover{width:58px;height:80px}
+.fb-actions{display:flex;gap:8px;margin-top:10px}
+.fb-actions button{flex:1}
+.fb-empty{padding:18px;border:1px dashed var(--line);border-radius:5px;color:var(--muted);font:10px/1.6 var(--sans);text-align:center}
+#fbRecommendations{margin-top:26px}
+#fbRecommendations .fb-panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+#fbRecommendations .fb-panel-head h2{font-size:21px}
+.fb-mini-card{padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:5px}
+.fb-mini-card b{display:block;font:23px var(--serif);color:var(--wine)}
+.fb-mini-card span{font:9px var(--sans);color:var(--muted)}
+.fb-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#fbProfileExtras{margin-top:16px}
+#fbProfileExtras .fb-panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+#fbProfileExtras .fb-panel-head h2{font-size:21px}
+#fbProfileExtras .fb-quote{padding:13px;border-left:3px solid var(--wood);background:var(--paper);border-radius:0 5px 5px 0;margin:8px 0}
+#fbProfileExtras .fb-quote blockquote{margin:0;font:italic 16px/1.45 var(--serif)}
+#fbProfileExtras .fb-quote small{display:block;color:var(--muted);font:9px var(--sans);margin-top:8px}
+#fbProfileExtras .fb-actions{display:flex;gap:7px}
+#fbProfileExtras .fb-actions button{font-size:9px}
+#fbProfileExtras .fb-setting{border-bottom:1px solid var(--line)}
+#fbProfileExtras .fb-setting select{margin-left:auto}
+#fbProfileExtras .fb-panel>p{margin:10px 0 0}
+@media(max-width:390px){.fb-setting{font-size:10px}.fb-setting select{max-width:155px}}
