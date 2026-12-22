@@ -35,6 +35,28 @@
 .statusbar i{display:block;height:100%}.status-legend{display:flex;flex-wrap:wrap;gap:12px;font:11px Arial;color:var(--muted)}.status-legend b{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
 .shelf-tools{display:flex;gap:6px;margin:4px 0 8px}.shelf-tools button{font:11px Arial,sans-serif;padding:6px 9px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 @media(max-width:390px){.book.view-cover{width:62px}.book-stack .book{width:56px}.stats-grid{gap:3px}}
+
+/* FolioBook unified minimal design system */
+:root{--ui-radius:14px;--ui-font:Inter,Roboto,"Segoe UI",system-ui,-apple-system,sans-serif}
+body,button,input,select,textarea{font-family:var(--ui-font)}
+button{ -webkit-tap-highlight-color:transparent;tap-highlight-color:transparent;outline:none;transition:background .16s ease,border-color .16s ease,transform .16s ease,opacity .16s ease}
+button:focus,button:focus-visible{outline:none;box-shadow:none}
+.primary,.secondary,.iconbtn,.shelf-tools button,.sortrow select,.search,.field input,.field select{border-radius:var(--ui-radius);box-shadow:none}
+.primary{font-weight:600;letter-spacing:.01em;padding:12px 16px;box-shadow:none}
+.secondary{font-weight:550;padding:11px 14px}
+.primary:active,.secondary:active,.iconbtn:active{transform:scale(.985)}
+.iconbtn{display:grid;place-items:center}
+.bookrow,.quick button,.stat,.profilecard,.storage-card,.detailmeta div{border-radius:16px}
+.cover{background:color-mix(in srgb,var(--surface) 78%,var(--line));border-radius:6px;overflow:hidden}
+.cover img,.book-face img,.spine-photo,.book.view-cover .spine-photo{object-fit:contain!important;object-position:center center!important;background:var(--surface)}
+.book-face{background:var(--surface)}
+.book-face.front{background:var(--surface)!important}
+.sheet{border-radius:24px 24px 0 0}
+.field input,.field select,.search,.catalog-search{font-family:var(--ui-font)}
+.nav{height:78px;border-radius:20px 20px 0 0}
+.nav button{font-family:var(--ui-font);font-weight:500}
+.reader-detail-actions button{min-height:44px}
+@media(hover:hover){.primary:hover,.secondary:hover,.iconbtn:hover{filter:brightness(1.06)}}
 </style></head><body><main class="app"><header class="top"><div class="brand">Folio<span>book</span></div><div class="top-actions"><button class="iconbtn" onclick="openSearch()">⌕</button><button class="iconbtn" onclick="toggleTheme()" title="Сменить тему">☼</button><button class="iconbtn" onclick="openAdd()">＋</button></div></header>
 <section id="home" class="screen active"><div class="eyebrow">ТВОЁ ПРОСТРАНСТВО ДЛЯ КНИГ</div><h1>Добро пожаловать домой</h1><div class="sub" id="homeSub">Твоя история чтения начинается здесь.</div><div class="quick"><button onclick="show('library')">▤<b>Моя библиотека</b><small id="quickCount">0 книг на полках</small></button><button onclick="show('scan')">▣<b>Добавить книгу</b><small>Сканировать или вручную</small></button></div><div class="shelf-head"><div><div class="eyebrow">ТВОЯ КОЛЛЕКЦИЯ</div><h2 style="margin:3px 0">Недавно добавленные</h2></div><button class="secondary" onclick="show('library')">Все книги</button></div><div id="homeShelf"></div><button class="secondary wide" style="margin-top:4px" onclick="addShelf()">＋ Добавить полку</button><h2>Продолжить чтение</h2><div id="continueBox"></div></section>
 <section id="library" class="screen"><div class="eyebrow">КОЛЛЕКЦИЯ</div><h1>Моя библиотека</h1><div class="sub" id="libraryCount">0 книг на полке</div><input class="search" id="filter" placeholder="⌕  Найти книгу или автора" oninput="renderLibrary()"><div class="tabs"><button class="sel" data-filter="all" onclick="setFilter('all',this)">Все</button><button data-filter="В планах" onclick="setFilter('В планах',this)">В планах</button><button data-filter="Читаю" onclick="setFilter('Читаю',this)">Читаю</button><button data-filter="Прочитано" onclick="setFilter('Прочитано',this)">Прочитано</button></div><div class="sortrow"><select id="genreFilter" onchange="renderLibrary()"><option value="all">Все жанры</option><option>Фэнтези</option><option>Фантастика</option><option>Роман</option><option>Детектив</option><option>Классика</option><option>Нон-фикшн</option><option>Другое</option></select><select id="sortBooks" onchange="renderLibrary()"><option value="added">Сначала новые</option><option value="title">По названию</option><option value="author">По автору</option><option value="rating">По оценке</option></select></div><div id="libraryList" class="booklist"></div></section>
