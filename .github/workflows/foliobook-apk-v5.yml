@@ -56,9 +56,9 @@ jobs:
           p = Path("android/app/src/main/AndroidManifest.xml")
           s = p.read_text(encoding="utf-8")
           if "android.permission.CAMERA" not in s:
-              s = s.replace("</manifest>", '    <uses-permission android:name="android.permission.CAMERA" />\\n</manifest>')
+              s = s.replace("</manifest>", '    <uses-permission android:name="android.permission.CAMERA" />\n</manifest>')
           if 'android:icon=' not in s:
-              s = re.sub(r'<application\\b', '<application android:icon="@mipmap/ic_launcher"', s, count=1)
+              s = re.sub(r'<application\b', '<application android:icon="@mipmap/ic_launcher"', s, count=1)
           p.write_text(s, encoding="utf-8")
           for folder in Path("assets/android/res").glob("mipmap-*"):
               target = Path("android/app/src/main/res") / folder.name
