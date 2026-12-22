@@ -1,6 +1,6 @@
 {
   "name": "foliobook-android",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "description": "FolioBook — personal virtual bookshelf and ebook reader for Android",
   "scripts": {
