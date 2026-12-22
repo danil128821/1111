@@ -41,6 +41,13 @@ jobs:
         working-directory: FolioBook_Android
         run: npm install --no-audit --no-fund
 
+      - name: Check JavaScript syntax
+        working-directory: FolioBook_Android
+        run: |
+          node --check www/reader.js
+          node --check www/enhancements.js
+          node --check www/library-plus.js
+
       - name: Bundle native bridge
         working-directory: FolioBook_Android
         run: npm run bundle
