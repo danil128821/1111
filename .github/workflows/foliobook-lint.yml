@@ -23,3 +23,7 @@ jobs:
         run: node --check FolioBook_Android/www/enhancements.js
       - name: Check ebook reader syntax
         run: node --check FolioBook_Android/www/reader.js
+      - name: Check redesigned reading features syntax
+        run: node --check FolioBook_Android/www/redesign.js
+      - name: Check library and backup syntax
+        run: node --check FolioBook_Android/www/library-plus.js
