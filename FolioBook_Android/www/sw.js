@@ -1,4 +1,4 @@
-const CACHE='foliobook-v15';
+const CACHE='foliobook-v16';
 const ASSETS=['./','./index.html','./manifest.json','./native-backup.js','./reader.js','./reader-vendor.js','./backup-vendor.js','./library-plus.js','./redesign.css','./redesign.js','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
